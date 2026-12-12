@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DM 라운지 테이블 10초 예약</title>
+<meta name="description" content="압구정로데오 DM 라운지 테이블·게스트 예약. 2바틀 70만 / 3바틀 100만, 금·토 22:00–06:00, 인스타 DM 예약.">
+<meta name="theme-color" content="#08080b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DM LOUNGE · 압구정로데오 테이블 예약">
+<meta property="og:description" content="2바틀 70만 / 3바틀 100만 · 금·토 22:00–06:00 · 인스타 DM으로 바로 예약">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root {
+    --bg: #08080b;
+    --card: #121218;
+    --card-border: #252532;
+    --text: #f5f5f7;
+    --muted: #9898a8;
+    --pink: #ff2e88;
+    --pink-glow: rgba(255, 46, 136, 0.22);
+    --gold: #f5c96a;
+    --green: #2ee59d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  .wrap { max-width: 540px; margin: 0 auto; }
+
+  .hero {
+    position: relative;
+    background: radial-gradient(circle at 80% 10%, rgba(255,46,136,0.22), transparent 55%),
+                radial-gradient(circle at 15% 90%, rgba(245,201,106,0.12), transparent 50%),
+                #0e0e14;
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--pink);
+    background: var(--pink-glow);
+    border: 1px solid rgba(255,46,136,0.4);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 4px;
+    background: #1a1a24;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--text); color: #08080b; }
+
+  h1 {
+    font-family: 'Bodoni Moda', 'Black Han Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .sub { font-size: 13px; color: var(--muted); }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: rgba(46, 229, 157, 0.1);
+    border: 1px solid rgba(46, 229, 157, 0.3);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-title span.tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .price-box {
+    background: #181822;
+    border: 1px solid #282838;
+    border-radius: 14px;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .price-box.selected {
+    border-color: var(--pink);
+    background: rgba(255, 46, 136, 0.1);
+  }
+  .price-box .label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .price-box .amt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 2px;
+    color: var(--text);
+  }
+  .price-box .note { font-size: 11px; color: var(--gold); margin-top: 3px; }
+
+  .chip-group-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 12px 0 7px;
+    font-weight: 600;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    background: #1a1a24;
+    border: 1px solid #2c2c3c;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .chip.selected {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: #fff;
+  }
+
+  .bday-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #181822;
+    border: 1px solid #282838;
+    border-radius: 12px;
+    padding: 11px 13px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .bday-row.selected {
+    border-color: var(--gold);
+    background: rgba(245, 201, 106, 0.1);
+    color: var(--gold);
+  }
+
+  .preview-msg {
+    margin-top: 12px;
+    background: #0b0b10;
+    border: 1px dashed #323244;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    color: #d6d6e2;
+    white-space: pre-line;
+  }
+
+  .cta-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 14px 16px;
+    border-radius: 13px;
+    text-align: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff2e88, #d91b6b);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 46, 136, 0.28);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .btn-sec {
+    background: #1c1c28;
+    border: 1px solid #303042;
+    color: var(--text);
+    font-size: 13.5px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid #1e1e29;
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-k { color: var(--muted); flex-shrink: 0; }
+  .info-v { text-align: right; font-weight: 600; }
+
+  .owner-box {
+    margin-top: 14px;
+    border-color: rgba(245, 201, 106, 0.35);
+    background: #14131a;
+  }
+  .owner-input {
+    width: 100%;
+    background: #0c0c12;
+    border: 1px solid #2e2e3e;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .owner-save {
+    margin-top: 8px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: var(--gold);
+    color: #111;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .hidden { display: none; }
+  /* 사장님/매니저용 설정 박스는 ?admin=1 로 열 때만 표시 */
+  #owner-panel { display: none; }
+  body.admin-view #owner-panel { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <span class="badge">APGUJEONG RODEO · DM LOUNGE</span>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ko">KR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="jp">JP</button>
+        <button class="lang-btn" data-lang="cn">CN</button>
+      </div>
+    </div>
+    <h1>DM LOUNGE</h1>
+    <p class="sub" id="hero-sub">압구정로데오 DM 라운지 테이블 &amp; 게스트 예약</p>
+    <div class="status-pill">
+      <span class="dot"></span>
+      <span id="live-status-text">금·토 정상영업 (22:00–06:00) · 당일 테이블 예약 가능</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span id="t-pkg">1. 테이블 패키지 선택</span>
+      <span class="tag" id="t-pkg-tag">주류 구성 협의 가능</span>
+    </div>
+    <div class="price-grid">
+      <div class="price-box selected" data-pkg="2바틀 (70만 원)">
+        <div class="label" id="p-2b-lbl">2 BOTTLE SET</div>
+        <div class="amt">700,000₩</div>
+        <div class="note" id="p-2b-note">2바틀 기본 · 다 가능</div>
+      </div>
+      <div class="price-box" data-pkg="3바틀 (100만 원)">
+        <div class="label" id="p-3b-lbl">3 BOTTLE SET</div>
+        <div class="amt">1,000,000₩</div>
+        <div class="note" id="p-3b-note">3바틀 메인 · 다 가능</div>
+      </div>
+    </div>
+
+    <div class="chip-group-label" id="t-day">2. 방문 요일</div>
+    <div class="chips" id="day-chips">
+      <button type="button" class="chip selected" data-val="이번 주 금요일">금요일 밤</button>
+      <button type="button" class="chip" data-val="이번 주 토요일">토요일 밤</button>
+      <button type="button" class="chip" data-val="오늘 바로">오늘 바로</button>
+      <button type="button" class="chip" data-val="평일 프라이빗 대관">평일 대관</button>
+    </div>
+
+    <div class="chip-group-label" id="t-party">3. 인원</div>
+    <div class="chips" id="party-chips">
+      <button type="button" class="chip selected" data-val="2~3명">2~3명</button>
+      <button type="button" class="chip" data-val="4~5명">4~5명</button>
+      <button type="button" class="chip" data-val="6명 이상">6명 이상</button>
+    </div>
+
+    <div class="bday-row" id="bday-toggle">
+      <span id="t-bday">🎂 생일 / 기념일 파티 (케어 문의)</span>
+      <span id="bday-check">OFF</span>
+    </div>
+
+    <div class="preview-msg" id="preview-msg"></div>
+
+    <div class="cta-stack">
+      <a class="btn btn-primary" id="dm-btn" href="https://ig.me/m/dm_rodeo" target="_blank" rel="noopener">🪩 인스타 DM으로 바로 예약하기</a>
+      <a class="btn btn-sec" id="call-btn" href="tel:01075567138">📞 010-7556-7138 바로 전화하기</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span id="t-info">매장 안내 &amp; 오시는 길</span>
+      <span class="tag">010-7556-7138</span>
+    </div>
+    <div class="info-row">
+      <span class="info-k" id="k-addr">압구정 DM</span>
+      <span class="info-v" id="v-addr">서울 강남구 선릉로157길 14 한주빌딩 B1</span>
+    </div>
+    <div class="info-row">
+      <span class="info-k" id="k-hours">영업</span>
+      <span class="info-v" id="v-hours">금·토 22:00 – 06:00 (일~목 프라이빗 대관)</span>
+    </div>
+    <div class="info-row">
+      <span class="info-k" id="k-music">음악</span>
+      <span class="info-v">HIP-HOP · R&amp;B · EDM · K-POP</span>
+    </div>
+    <div class="cta-stack" style="margin-top:12px;">
+      <a class="btn btn-sec" id="map-btn" href="https://maps.google.com/?q=37.52617,127.03883" target="_blank" rel="noopener">📍 구글맵 길찾기 (Apgujeong Rodeo)</a>
+    </div>
+  </section>
+
+  <section class="card owner-box" id="owner-panel">
+    <div class="card-title">
+      <span>⚙️ 내 상태 공지 설정 (사장님/매니저용)</span>
+      <span class="tag">관리자 전용</span>
+    </div>
+    <p style="font-size:12px;color:var(--muted);">이 브라우저에서만 보이는 미리보기입니다. 손님 화면에는 기본 공지가 표시됩니다.</p>
+    <input class="owner-input" id="status-input" type="text" placeholder="예: 오늘 1시 전 테이블 샴페인 케어 가능!">
+    <button class="owner-save" id="status-save" type="button">공지 문구 저장</button>
+  </section>
+</div>
+
+<script>
+(function() {
+  // 공개 페이지이므로 관리자 박스는 ?admin=1 쿼리가 있을 때만 보여준다
+  if (new URLSearchParams(location.search).get('admin') === '1') {
+    document.body.classList.add('admin-view');
+  }
+
+  const STATUS_KEY = 'dm_live_status';
+  const defaultStatus = '금·토 정상영업 (22:00–06:00) · 당일 테이블 예약 가능';
+
+  let state = {
+    lang: 'ko',
+    venue: '압구정 DM 라운지',
+    pkg: '2바틀 (70만 원)',
+    day: '이번 주 금요일',
+    party: '2~3명',
+    bday: false
+  };
+
+  const i18n = {
+    ko: {
+      heroSub: '압구정로데오 DM 라운지 테이블 & 게스트 예약',
+      tPkg: '1. 테이블 패키지 선택',
+      tPkgTag: '주류 구성 협의 가능',
+      tDay: '2. 방문 요일',
+      tParty: '3. 인원',
+      tBday: '🎂 생일 / 기념일 파티 (케어 문의)',
+      dmBtn: '🪩 인스타 DM으로 바로 예약하기',
+      callBtn: '📞 010-7556-7138 바로 전화하기',
+      tInfo: '매장 안내 & 오시는 길',
+      kAddr: '압구정 DM',
+      vAddr: '서울 강남구 선릉로157길 14 한주빌딩 B1',
+      kHours: '영업',
+      vHours: '금·토 22:00 – 06:00 (일~목 프라이빗 대관)',
+      mapBtn: '📍 구글맵 길찾기 (Apgujeong DM)'
+    },
+    en: {
+      heroSub: 'DM Lounge Apgujeong · Table & Guest RSVP',
+      tPkg: '1. Select Table Package',
+      tPkgTag: 'All bottle combos available',
+      tDay: '2. Night',
+      tParty: '3. Party Size',
+      tBday: '🎂 Birthday / Special Celebration',
+      dmBtn: '🪩 Book via Instagram DM',
+      callBtn: '📞 Call +82 10-7556-7138',
+      tInfo: 'Location & Hours',
+      kAddr: 'Apgujeong DM',
+      vAddr: 'B1, 14 Seolleung-ro 157-gil, Gangnam-gu, Seoul',
+      kHours: 'Hours',
+      vHours: 'Fri & Sat 22:00 – 06:00 (Sun–Thu Private Rental)',
+      mapBtn: '📍 Open in Google Maps (DM)'
+    },
+    jp: {
+      heroSub: '狎鴎亭DMラウンジ テーブル & ゲスト予約',
+      tPkg: '1. テーブルプラン選択',
+      tPkgTag: 'ボトル構成相談可',
+      tDay: '2. 来店日',
+      tParty: '3. 人数',
+      tBday: '🎂 誕生日・記念日パーティー',
+      dmBtn: '🪩 インスタDMで予約する',
+      callBtn: '📞 010-7556-7138 電話する',
+      tInfo: 'アクセス・営業時間',
+      kAddr: '狎鴎亭 DM',
+      vAddr: 'ソウル特別市江南区宣陵路157キル14 B1',
+      kHours: '営業',
+      vHours: '金・土 22:00 – 06:00（日〜木 貸切相談可）',
+      mapBtn: '📍 Googleマップで開く (DM)'
+    },
+    cn: {
+      heroSub: '狎鸥亭罗德奥 DM Lounge · 卡座 & 嘉宾预约',
+      tPkg: '1. 选择卡座套餐',
+      tPkgTag: '酒水搭配可商议',
+      tDay: '2. 到店日期',
+      tParty: '3. 人数',
+      tBday: '🎂 生日 / 纪念日派对服务咨询',
+      dmBtn: '🪩 通过 Instagram 私信预约',
+      callBtn: '📞 拨打 +82 10-7556-7138',
+      tInfo: '门店地址 & 营业时间',
+      kAddr: '狎鸥亭 DM',
+      vAddr: '首尔特别市江南区宣陵路157街14 B1',
+      kHours: '营业时间',
+      vHours: '周五·周六 22:00 – 06:00（周日~周四可包场）',
+      mapBtn: '📍 Google 地图导航 (Apgujeong DM)'
+    }
+  };
+
+  function loadStatus() {
+    try {
+      const saved = localStorage.getItem(STATUS_KEY);
+      const val = saved && saved.trim() ? saved : defaultStatus;
+      document.getElementById('live-status-text').textContent = val;
+      document.getElementById('status-input').value = val;
+    } catch (e) {}
+  }
+
+  function render() {
+    const t = i18n[state.lang];
+    document.getElementById('hero-sub').textContent = t.heroSub;
+    document.getElementById('t-pkg').textContent = t.tPkg;
+    document.getElementById('t-pkg-tag').textContent = t.tPkgTag;
+    document.getElementById('t-day').textContent = t.tDay;
+    document.getElementById('t-party').textContent = t.tParty;
+    document.getElementById('t-bday').textContent = t.tBday;
+    document.getElementById('call-btn').textContent = t.callBtn;
+    document.getElementById('dm-btn').textContent = t.dmBtn;
+    document.getElementById('t-info').textContent = t.tInfo;
+    document.getElementById('k-addr').textContent = t.kAddr;
+    document.getElementById('v-addr').textContent = t.vAddr;
+    document.getElementById('k-hours').textContent = t.kHours;
+    document.getElementById('v-hours').textContent = t.vHours;
+    document.getElementById('map-btn').textContent = t.mapBtn;
+
+    const bdayLine = state.bday ? '\n• 생일/기념일 파티 케어 문의' : '';
+    const msg = `[${state.venue} 테이블 문의]\n• 희망일: ${state.day}\n• 인원: ${state.party}\n• 패키지: ${state.pkg}${bdayLine}`;
+    document.getElementById('preview-msg').textContent = msg;
+  }
+
+  document.querySelectorAll('#venue-chips .chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('#venue-chips .chip').forEach(c => c.classList.remove('selected'));
+      ch.classList.add('selected');
+      state.venue = ch.dataset.val;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.lang = btn.dataset.lang;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.price-box').forEach(box => {
+    box.addEventListener('click', () => {
+      document.querySelectorAll('.price-box').forEach(b => b.classList.remove('selected'));
+      box.classList.add('selected');
+      state.pkg = box.dataset.pkg;
+      render();
+    });
+  });
+
+  document.querySelectorAll('#day-chips .chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('#day-chips .chip').forEach(c => c.classList.remove('selected'));
+      ch.classList.add('selected');
+      state.day = ch.dataset.val;
+      render();
+    });
+  });
+
+  document.querySelectorAll('#party-chips .chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('#party-chips .chip').forEach(c => c.classList.remove('selected'));
+      ch.classList.add('selected');
+      state.party = ch.dataset.val;
+      render();
+    });
+  });
+
+  const bdayRow = document.getElementById('bday-toggle');
+  bdayRow.addEventListener('click', () => {
+    state.bday = !state.bday;
+    bdayRow.classList.toggle('selected', state.bday);
+    document.getElementById('bday-check').textContent = state.bday ? 'ON' : 'OFF';
+    render();
+  });
+
+  document.getElementById('status-save').addEventListener('click', () => {
+    const val = document.getElementById('status-input').value.trim() || defaultStatus;
+    try {
+      localStorage.setItem(STATUS_KEY, val);
+    } catch (e) {}
+    document.getElementById('live-status-text').textContent = val;
+  });
+
+  loadStatus();
+  render();
+})();
+</script>
+</body>
+</html>
